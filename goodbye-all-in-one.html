@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goodbye, Onalenna</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Roboto:wght@400;700&display=swap');
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Roboto', sans-serif;
+        background: linear-gradient(120deg, #0a0a0a, #1a1a1a);
+        color: #fff;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+    }
+    .section {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+        position: relative;
+    }
+    h1 {
+        font-family: 'Great Vibes', cursive;
+        font-size: 4em;
+        color: #ff4f81;
+        text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+        margin-bottom: 20px;
+        opacity: 0;
+    }
+    .typed-text {
+        font-size: 1.5em;
+        max-width: 700px;
+        line-height: 1.8;
+        text-shadow: 1px 1px 6px rgba(0,0,0,0.6);
+        opacity: 0;
+    }
+    .particle {
+        position: absolute;
+        pointer-events: none;
+        font-size: 25px;
+        animation: floatUp 4s ease-in forwards;
+    }
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(0); opacity: 1; }
+        50% { transform: translateY(-50px) scale(1.2); opacity: 1; }
+        100% { transform: translateY(-150px) scale(1); opacity: 0; }
+    }
+    .signature {
+        font-family: 'Great Vibes', cursive;
+        font-size: 3em;
+        color: #ff4f81;
+        text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+        margin-top: 50px;
+        opacity: 0;
+    }
+</style>
+</head>
+<body>
+
+<div class="section" id="section1">
+    <h1 id="title">Goodbye, Onalenna</h1>
+    <p class="typed-text" id="text1"></p>
+</div>
+
+<div class="section" id="section2">
+    <p class="typed-text" id="text2"></p>
+</div>
+
+<div class="section" id="section3">
+    <p class="typed-text" id="text3"></p>
+</div>
+
+<div class="section" id="section4">
+    <p class="signature" id="signature">- Khwezi Daniel Dlamini</p>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="goodbye-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const audio = document.getElementById('bgMusic');
+
+    // Start music on first scroll or click
+    function startMusic() {
+        if(audio.paused){
+            audio.play().catch(()=>{}); // in case browser blocks autoplay
+            window.removeEventListener('scroll', startMusic);
+            window.removeEventListener('click', startMusic);
+        }
+    }
+    window.addEventListener('scroll', startMusic, {once:true});
+    window.addEventListener('click', startMusic, {once:true});
+
+    function typeText(elementId, text, speed = 50, callback=null) {
+        let i = 0;
+        const element = document.getElementById(elementId);
+        element.style.opacity = 1;
+        function typing() {
+            if(i < text.length){
+                element.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typing, speed);
+            } else if(callback) { callback(); }
+        }
+        typing();
+    }
+
+    function createParticles() {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        particle.textContent = ['🌸','💖','✨'][Math.floor(Math.random()*3)];
+        particle.style.left = Math.random()*window.innerWidth + 'px';
+        particle.style.top = window.innerHeight + 'px';
+        particle.style.fontSize = (20 + Math.random()*30) + 'px';
+        document.body.appendChild(particle);
+        setTimeout(()=>particle.remove(),4000);
+    }
+    setInterval(createParticles, 500);
+
+    window.addEventListener('scroll', ()=>{
+        const scrollY = window.scrollY;
+
+        const s2Top = document.getElementById('section2').offsetTop - window.innerHeight/2;
+        if(scrollY > s2Top && !document.getElementById('text2').dataset.typed){
+            document.getElementById('text2').dataset.typed = true;
+            typeText('text2', "Every moment with you has been a treasure. Your laughter, your smile, every glance, will stay with me forever. Even as we say goodbye, I hold onto your light.", 40);
+        }
+
+        const s3Top = document.getElementById('section3').offsetTop - window.innerHeight/2;
+        if(scrollY > s3Top && !document.getElementById('text3').dataset.typed){
+            document.getElementById('text3').dataset.typed = true;
+            typeText('text3', "I love you more than words can hold. And even if distance separates us, a part of me will always belong to you. Thank you for being my everything.", 40);
+        }
+
+        const s4Top = document.getElementById('section4').offsetTop - window.innerHeight/2;
+        if(scrollY > s4Top && !document.getElementById('signature').dataset.shown){
+            document.getElementById('signature').dataset.shown = true;
+            document.getElementById('signature').style.opacity = 1;
+        }
+    });
+
+    window.addEventListener('load', ()=>{
+        document.getElementById('title').style.opacity = 1;
+        typeText('text1', "This is my heart speaking directly to you. Every word carries my love, my gratitude, and my farewell.", 50);
+    });
+</script>
+</body>
+</html>
